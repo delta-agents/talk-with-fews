@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "TalkWithConfig": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp/TalkWithConfig/",
+      "headers": {
+        "Authorization": "Bearer example-token"
+      }
+    },
+    "TalkWithWebservice": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp/TalkWithWebservice/",
+      "headers": {
+        "Authorization": "Bearer example-token"
+      }
+    },
+    "TalkWithValidator": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp/TalkWithValidator/",
+      "headers": {
+        "Authorization": "Bearer example-token"
+      }
+    }
+  }
+}

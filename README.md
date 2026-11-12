@@ -23,6 +23,25 @@ Here are a couple quick useful things to know when using this repo.
 
 `pixi run start` which calls main.py
 
+## registering in vscode
+
+First start the MCP server (`pixi run start`) so it is reachable on `http://localhost:8000`.
+Each server needs a Bearer token that exists in the file set by `STATIC_TOKENS_FILE` in your `.env` (see [`env/.static_tokens_example.json`](env/.static_tokens_example.json)).
+
+Both config files below are in `.gitignore` because they contain tokens. Never commit them.
+
+- **Claude (Claude Code extension):** reads `.mcp.json` in the repo root.
+  1. Copy the example: `cp .mcp.example.json .mcp.json`
+  2. Replace `example-token` with your token.
+  3. Every server must have `"type": "http"`. Without it Claude Code treats the entry as a local (stdio) server and silently skips it.
+  4. Start a new Claude conversation, or run **Developer: Reload Window**. Servers are only loaded when a session starts.
+  5. Approve the project servers when asked, then type `/mcp` to check that they are connected.
+
+- **GitHub Copilot Chat:** reads `.vscode/mcp.json`. Note that the top-level key is `servers`, not `mcpServers`.
+  1. Copy the example: `cp .vscode/mcp.example.json .vscode/mcp.json`
+  2. Replace `example-token` with your token.
+  3. Open `.vscode/mcp.json` and click **Start** above each server, or run **MCP: List Servers** from the command palette.
+
 ### Pre-commit
 
 This repo uses pre-commit, make sure you run `pixi run pre-commit` before you commit anything.

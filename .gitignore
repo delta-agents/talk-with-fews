@@ -42,3 +42,4 @@ data/webservice_cache/cache_*
 !data/fews_schemas/fewsdocs_deltares_nl/timeSeriesImportRun.xsd
 .DS_Store
 MCP_TOOLS_AUTO_DOCSTRING_OUTPUT.md
+.mcp.json
