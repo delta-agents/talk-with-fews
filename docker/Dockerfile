@@ -10,12 +10,11 @@ RUN apt-get update \
 WORKDIR /app
 
 # Eerst alleen de dependency-bestanden kopiëren, zodat deze laag gecachet wordt
-COPY pixi.toml pixi.lock LICENSE /app/
+COPY pixi.toml pixi.lock LICENSE README.md /app/
+COPY src/ /app/src/
 RUN pixi install --locked
 
 # Daarna pas de rest van het project
-COPY README.md /app/
-COPY src/ /app/src/
 COPY env/ /app/env/
 COPY data/ /app/data/
 COPY scripts/ /app/scripts/
